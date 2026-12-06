@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const APP_VERSION = "20261127-26";
+  const APP_VERSION = "20261206-27";
   const state = { radar: null, temperature: null, updateStatus: null, errors: {}, busy: false, view: "market", industryMode: "ranking", radarSelection: null, expandedIndustries: new Set(), globalFilter: "focus", watchedIndustries: [], watchedMessage: "" };
   const byId = (id) => document.getElementById(id);
   let radarPlot = null, radarPlotObserver = null, radarLayoutFrame = null;
@@ -236,7 +236,7 @@
   }
   async function checkSiteVersion(force = false) {
     const now = Date.now();
-    if (!productionPage() || versionBusy || (!force && versionCheckedAt !== null && now - versionCheckedAt < 300000)) return;
+    if (document.visibilityState === "hidden" || !productionPage() || versionBusy || (!force && versionCheckedAt !== null && now - versionCheckedAt < 300000)) return;
     versionBusy = true;
     versionCheckedAt = now;
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 8000);
@@ -803,8 +803,13 @@
     } finally { clearTimeout(timer); }
   }
 
+  const resumeCooldown = 300000;
+  let dataAttemptedAt = null, resumePending = false;
   async function load() {
-    if (state.busy) return;
+    if (state.busy || document.visibilityState === "hidden") return;
+    // Cool down failed attempts too; returning from background must not send
+    // duplicate batches while a prior load is still pending.
+    dataAttemptedAt = Date.now();
     const startedSerial = interactionSerial;
     state.busy = true;
     const button = byId("refresh-button");
@@ -831,7 +836,20 @@
       button.removeAttribute("aria-busy");
       restorePosition(reading, focus, startedSerial);
       initialHandoff = null;
+      const followUp = resumePending;
+      resumePending = false;
+      if (followUp && document.visibilityState !== "hidden") void load();
     }
+  }
+
+  function refreshOnReturn() {
+    if (document.visibilityState === "hidden") return;
+    const now = Date.now();
+    if (dataAttemptedAt === null || now < dataAttemptedAt || now - dataAttemptedAt >= resumeCooldown) {
+      if (state.busy) resumePending = true;
+      else void load();
+    }
+    void checkSiteVersion();
   }
 
   function activateView(view, focus = false, scroll = true) {
@@ -938,8 +956,11 @@
     if (typeof location !== "undefined") location.reload();
   });
   byId("version-dismiss-button")?.addEventListener("click", () => { dismissedVersion = announcedVersion; byId("version-notice").hidden = true; });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "hidden") void checkSiteVersion(); });
-  if (typeof window !== "undefined") window.addEventListener("resize", scheduleRadarClearance);
+  document.addEventListener("visibilitychange", refreshOnReturn);
+  if (typeof window !== "undefined") {
+    window.addEventListener("pageshow", (event) => { if (event.persisted === true) refreshOnReturn(); });
+    window.addEventListener("resize", scheduleRadarClearance);
+  }
   document.fonts?.ready?.then(scheduleRadarClearance);
   document.fonts?.addEventListener?.("loadingdone", scheduleRadarClearance);
 
