@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "score": 48.21,
+  "score": 46.31,
   "state": "中性",
   "signal": {
     "tone": "neutral",
     "label": "多空中性"
   },
   "asOf": "2026-12-04",
-  "snapshotDate": "2026-12-06",
-  "generatedAt": "2026-12-06T07:50:49.204449+00:00",
-  "scoreChange": null,
+  "snapshotDate": "2026-12-07",
+  "generatedAt": "2026-12-07T03:22:16.929760+00:00",
+  "scoreChange": -1.9,
   "industry": [
     {
       "name": "資訊服務",
@@ -356,6 +356,10 @@
     {
       "date": "2026-12-06",
       "score": 48.21
+    },
+    {
+      "date": "2026-12-07",
+      "score": 46.31
     }
   ],
   "highlights": [
@@ -384,9 +388,9 @@
       "name": "WTI 原油期貨",
       "group": "焦點指標",
       "unit": "美元／桶",
-      "price": 83.15,
-      "changePct": -1.43,
-      "asOf": "2026-12-04",
+      "price": 84.16,
+      "changePct": 1.21,
+      "asOf": "2026-12-06",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/CL%3DF/"
@@ -396,9 +400,9 @@
       "name": "黃金期貨",
       "group": "焦點指標",
       "unit": "美元／金衡盎司",
-      "price": 3783.3,
-      "changePct": 0.33,
-      "asOf": "2026-12-04",
+      "price": 3794.5,
+      "changePct": 0.3,
+      "asOf": "2026-12-06",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/GC%3DF/"
@@ -456,9 +460,9 @@
       "name": "台灣加權",
       "group": "各國股市",
       "unit": "點",
-      "price": 40963.46,
-      "changePct": -2.57,
-      "asOf": "2026-12-04",
+      "price": 39542.52,
+      "changePct": -3.47,
+      "asOf": "2026-12-07",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5ETWII/"
@@ -480,9 +484,9 @@
       "name": "日本日經 225",
       "group": "各國股市",
       "unit": "點",
-      "price": 59944.73,
-      "changePct": -2.7,
-      "asOf": "2026-12-04",
+      "price": 59918.48,
+      "changePct": -0.04,
+      "asOf": "2026-12-07",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EN225/"
@@ -492,9 +496,9 @@
       "name": "韓國 KOSPI",
       "group": "各國股市",
       "unit": "點",
-      "price": 5241.55,
-      "changePct": -5.01,
-      "asOf": "2026-12-04",
+      "price": 5306.32,
+      "changePct": 1.24,
+      "asOf": "2026-12-07",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EKS11/"
@@ -504,9 +508,9 @@
       "name": "香港恒生",
       "group": "各國股市",
       "unit": "點",
-      "price": 22272.52,
-      "changePct": -1.17,
-      "asOf": "2026-12-04",
+      "price": 22329.39,
+      "changePct": 0.26,
+      "asOf": "2026-12-07",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EHSI/"
@@ -528,9 +532,9 @@
       "name": "中國上證",
       "group": "各國股市",
       "unit": "點",
-      "price": 3618.69,
-      "changePct": -1.24,
-      "asOf": "2026-12-04",
+      "price": 3614.6,
+      "changePct": -0.11,
+      "asOf": "2026-12-07",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/000001.SS/"
@@ -540,9 +544,9 @@
       "name": "美元指數 DXY",
       "group": "匯率",
       "unit": "點",
-      "price": 104.9,
-      "changePct": -0.13,
-      "asOf": "2026-12-04",
+      "price": 105.03,
+      "changePct": 0.13,
+      "asOf": "2026-12-06",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/DX-Y.NYB/"
@@ -552,9 +556,9 @@
       "name": "美元兌台幣",
       "group": "匯率",
       "unit": "台幣／美元",
-      "price": 32.92,
-      "changePct": -0.14,
-      "asOf": "2026-12-04",
+      "price": 32.97,
+      "changePct": 0.17,
+      "asOf": "2026-12-07",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/TWD%3DX/"
