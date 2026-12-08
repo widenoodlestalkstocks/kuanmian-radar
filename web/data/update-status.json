@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T22:58:31.144380+00:00",
+  "generatedAt": "2026-12-08T04:31:08.115440+00:00",
   "components": {
     "radar": {
       "status": "failed",
@@ -12,8 +12,8 @@
     },
     "temperature": {
       "status": "success",
-      "attemptedAt": "2026-12-07T17:35:34.546172+00:00",
-      "lastSuccessAt": "2026-12-07T17:35:34.546172+00:00",
+      "attemptedAt": "2026-12-08T04:31:08.115440+00:00",
+      "lastSuccessAt": "2026-12-08T04:31:08.115440+00:00",
       "asOf": "2026-12-07",
       "errorCode": null,
       "message": null
