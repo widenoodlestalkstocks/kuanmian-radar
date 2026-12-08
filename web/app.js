@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const APP_VERSION = "20261206-27";
+  const APP_VERSION = "20261208-28";
   const state = { radar: null, temperature: null, updateStatus: null, errors: {}, busy: false, view: "market", industryMode: "ranking", radarSelection: null, expandedIndustries: new Set(), globalFilter: "focus", watchedIndustries: [], watchedMessage: "" };
   const byId = (id) => document.getElementById(id);
   let radarPlot = null, radarPlotObserver = null, radarLayoutFrame = null;
@@ -287,6 +287,11 @@
     card.dataset.alert = String(["hot", "cold", "caution", "danger", "weak", "risk"].includes(signal.tone));
     card.setAttribute("aria-label", `${kind === "temperature" ? "大盤籌碼溫度" : "資金雷達總分"}：${signal.label}`);
     text(`${kind}-signal`, signal.label);
+  }
+
+  function radarCoverageLimited() {
+    return state.radar?.coverageLimited === true &&
+      overviewSignal("radar", overviewScore(state.radar?.score), dateKey(state.radar?.asOf)).tone !== "unavailable";
   }
 
   function renderOverview() {
@@ -827,7 +832,8 @@
       render();
       restorePanels(reading);
       activateView(state.view, false, false);
-      text("load-status", Object.keys(state.errors).length ? "部分資料暫時無法更新，請留意資料日。" : "資料已讀取，以各區日期為準。");
+      const failed = Object.keys(state.errors).length || ["radar", "temperature"].some((kind) => state.updateStatus?.components?.[kind]?.status === "failed");
+      text("load-status", failed ? "部分資料暫時無法更新，請留意資料日。" : radarCoverageLimited() ? "資料已更新，部分資料暫缺。" : "資料已讀取，以各區日期為準。");
     } catch {
       text("load-status", "資料暫時無法顯示，請稍後刷新。");
     } finally {

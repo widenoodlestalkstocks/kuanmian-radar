@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "score": 46.31,
+  "coverageLimited": false,
   "state": "中性",
   "signal": {
     "tone": "neutral",
