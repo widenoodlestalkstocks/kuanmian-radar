@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T18:03:57.901607+00:00",
+  "generatedAt": "2026-12-09T20:32:09.399908+00:00",
   "components": {
     "radar": {
       "status": "success",
-      "attemptedAt": "2026-12-09T06:40:52.013886+00:00",
-      "lastSuccessAt": "2026-12-09T06:40:52.013886+00:00",
-      "asOf": "2026-12-08",
+      "attemptedAt": "2026-12-09T20:32:09.399908+00:00",
+      "lastSuccessAt": "2026-12-09T20:32:09.399908+00:00",
+      "asOf": "2026-12-09",
       "errorCode": null,
       "message": null
     },
