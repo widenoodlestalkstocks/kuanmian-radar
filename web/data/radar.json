@@ -8,9 +8,9 @@
     "label": "多空中性"
   },
   "asOf": "2026-12-11",
-  "snapshotDate": "2026-12-12",
-  "generatedAt": "2026-12-12T11:50:10.369723+00:00",
-  "scoreChange": null,
+  "snapshotDate": "2026-12-13",
+  "generatedAt": "2026-12-13T09:38:14.488452+00:00",
+  "scoreChange": 0.0,
   "industry": [
     {
       "name": "食品",
@@ -356,6 +356,10 @@
   "history": [
     {
       "date": "2026-12-12",
+      "score": 42.78
+    },
+    {
+      "date": "2026-12-13",
       "score": 42.78
     }
   ],
