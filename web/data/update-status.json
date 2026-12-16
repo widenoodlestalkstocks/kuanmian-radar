@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T07:25:42.763487+00:00",
+  "generatedAt": "2026-12-16T09:52:52.950288+00:00",
   "components": {
     "radar": {
-      "status": "success",
-      "attemptedAt": "2026-12-15T20:31:30.743436+00:00",
+      "status": "failed",
+      "attemptedAt": "2026-12-16T09:52:52.950288+00:00",
       "lastSuccessAt": "2026-12-15T20:31:30.743436+00:00",
       "asOf": "2026-12-15",
-      "errorCode": null,
-      "message": null
+      "errorCode": "not-updated",
+      "message": "資料尚未更新"
     },
     "temperature": {
       "status": "success",
