@@ -1,62 +1,24 @@
 {
   "schemaVersion": 1,
-  "score": 65.03,
-  "coverageLimited": true,
+  "score": 61.75,
+  "coverageLimited": false,
   "state": "偏多",
   "signal": {
     "tone": "positive",
     "label": "資金偏多"
   },
-  "asOf": "2026-12-17",
-  "snapshotDate": "2026-12-18",
-  "generatedAt": "2026-12-18T01:27:33.477801+00:00",
+  "asOf": "2026-12-18",
+  "snapshotDate": "2026-12-19",
+  "generatedAt": "2026-12-18T18:58:21.300160+00:00",
   "scoreChange": null,
   "industry": [
     {
-      "name": "網通",
-      "score": 76.5,
-      "scoreChange": 6.0,
-      "change": 5.82,
-      "asOf": "2026-12-17",
-      "history": [
-        {
-          "date": "2026-12-11",
-          "score": 47.1
-        },
-        {
-          "date": "2026-12-14",
-          "score": 65.7
-        },
-        {
-          "date": "2026-12-15",
-          "score": 57.3
-        },
-        {
-          "date": "2026-12-16",
-          "score": 70.5
-        },
-        {
-          "date": "2026-12-17",
-          "score": 76.5
-        }
-      ],
-      "ranking": {
-        "status": "unavailable",
-        "previousRank": null,
-        "change": null
-      }
-    },
-    {
       "name": "工業電腦",
-      "score": 72.9,
-      "scoreChange": 8.4,
-      "change": 5.85,
-      "asOf": "2026-12-17",
+      "score": 75.3,
+      "scoreChange": 2.4,
+      "change": 5.01,
+      "asOf": "2026-12-18",
       "history": [
-        {
-          "date": "2026-12-11",
-          "score": 43.5
-        },
         {
           "date": "2026-12-14",
           "score": null
@@ -72,108 +34,10 @@
         {
           "date": "2026-12-17",
           "score": 72.9
-        }
-      ],
-      "ranking": {
-        "status": "unavailable",
-        "previousRank": null,
-        "change": null
-      }
-    },
-    {
-      "name": "軟體服務｜系統整合服務",
-      "score": 71.15,
-      "scoreChange": 21.21,
-      "change": 8.22,
-      "asOf": "2026-12-17",
-      "history": [
-        {
-          "date": "2026-12-11",
-          "score": 39.8
         },
         {
-          "date": "2026-12-14",
-          "score": 57.94
-        },
-        {
-          "date": "2026-12-15",
-          "score": 66.12
-        },
-        {
-          "date": "2026-12-16",
-          "score": 49.94
-        },
-        {
-          "date": "2026-12-17",
-          "score": 71.15
-        }
-      ],
-      "ranking": {
-        "status": "unavailable",
-        "previousRank": null,
-        "change": null
-      }
-    },
-    {
-      "name": "半導體｜IP設計/IC設計代工服務",
-      "score": 70.13,
-      "scoreChange": 8.73,
-      "change": 6.47,
-      "asOf": "2026-12-17",
-      "history": [
-        {
-          "date": "2026-12-11",
-          "score": 34.92
-        },
-        {
-          "date": "2026-12-14",
-          "score": 48.89
-        },
-        {
-          "date": "2026-12-15",
-          "score": 34.92
-        },
-        {
-          "date": "2026-12-16",
-          "score": 61.4
-        },
-        {
-          "date": "2026-12-17",
-          "score": 70.13
-        }
-      ],
-      "ranking": {
-        "status": "unavailable",
-        "previousRank": null,
-        "change": null
-      }
-    },
-    {
-      "name": "製藥｜原材料",
-      "score": 68.1,
-      "scoreChange": 3.0,
-      "change": 3.83,
-      "asOf": "2026-12-17",
-      "history": [
-        {
-          "date": "2026-12-11",
-          "score": null
-        },
-        {
-          "date": "2026-12-14",
-          "score": null
-        },
-        {
-          "date": "2026-12-15",
-          "score": 53.1
-        },
-        {
-          "date": "2026-12-16",
-          "score": 65.1
-        },
-        {
-          "date": "2026-12-17",
-          "score": 68.1
+          "date": "2026-12-18",
+          "score": 75.3
         }
       ],
       "ranking": {
@@ -184,15 +48,11 @@
     },
     {
       "name": "電機機械｜傳動元件",
-      "score": 68.1,
-      "scoreChange": 9.6,
-      "change": 7.37,
-      "asOf": "2026-12-17",
+      "score": 72.9,
+      "scoreChange": 4.8,
+      "change": 6.44,
+      "asOf": "2026-12-18",
       "history": [
-        {
-          "date": "2026-12-11",
-          "score": 40.1
-        },
         {
           "date": "2026-12-14",
           "score": 44.9
@@ -208,6 +68,10 @@
         {
           "date": "2026-12-17",
           "score": 68.1
+        },
+        {
+          "date": "2026-12-18",
+          "score": 72.9
         }
       ],
       "ranking": {
@@ -218,15 +82,11 @@
     },
     {
       "name": "新藥",
-      "score": 67.5,
-      "scoreChange": 4.6,
-      "change": 2.45,
-      "asOf": "2026-12-17",
+      "score": 71.1,
+      "scoreChange": 3.6,
+      "change": 1.85,
+      "asOf": "2026-12-18",
       "history": [
-        {
-          "date": "2026-12-11",
-          "score": 50.3
-        },
         {
           "date": "2026-12-14",
           "score": 49.1
@@ -242,6 +102,10 @@
         {
           "date": "2026-12-17",
           "score": 67.5
+        },
+        {
+          "date": "2026-12-18",
+          "score": 71.1
         }
       ],
       "ranking": {
@@ -251,31 +115,99 @@
       }
     },
     {
-      "name": "連接器",
-      "score": 65.3,
-      "scoreChange": 18.9,
-      "change": 3.49,
-      "asOf": "2026-12-17",
+      "name": "網通",
+      "score": 68.1,
+      "scoreChange": -8.4,
+      "change": -0.09,
+      "asOf": "2026-12-18",
       "history": [
         {
-          "date": "2026-12-11",
-          "score": 42.5
-        },
-        {
           "date": "2026-12-14",
-          "score": 41.9
+          "score": 65.7
         },
         {
           "date": "2026-12-15",
-          "score": 35.3
+          "score": 57.3
         },
         {
           "date": "2026-12-16",
-          "score": 46.4
+          "score": 70.5
         },
         {
           "date": "2026-12-17",
-          "score": 65.3
+          "score": 76.5
+        },
+        {
+          "date": "2026-12-18",
+          "score": 68.1
+        }
+      ],
+      "ranking": {
+        "status": "unavailable",
+        "previousRank": null,
+        "change": null
+      }
+    },
+    {
+      "name": "機器人",
+      "score": 67.8,
+      "scoreChange": 7.26,
+      "change": 7.62,
+      "asOf": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "score": 40.18
+        },
+        {
+          "date": "2026-12-15",
+          "score": 44.64
+        },
+        {
+          "date": "2026-12-16",
+          "score": 54.41
+        },
+        {
+          "date": "2026-12-17",
+          "score": 60.54
+        },
+        {
+          "date": "2026-12-18",
+          "score": 67.8
+        }
+      ],
+      "ranking": {
+        "status": "unavailable",
+        "previousRank": null,
+        "change": null
+      }
+    },
+    {
+      "name": "製藥｜原材料",
+      "score": 67.5,
+      "scoreChange": -0.6,
+      "change": 2.91,
+      "asOf": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "score": null
+        },
+        {
+          "date": "2026-12-15",
+          "score": 53.1
+        },
+        {
+          "date": "2026-12-16",
+          "score": 65.1
+        },
+        {
+          "date": "2026-12-17",
+          "score": 68.1
+        },
+        {
+          "date": "2026-12-18",
+          "score": 67.5
         }
       ],
       "ranking": {
@@ -286,15 +218,11 @@
     },
     {
       "name": "電機機械｜金屬加工用機械",
-      "score": 65.3,
-      "scoreChange": 16.5,
-      "change": 5.11,
-      "asOf": "2026-12-17",
+      "score": 64.5,
+      "scoreChange": -0.8,
+      "change": 4.44,
+      "asOf": "2026-12-18",
       "history": [
-        {
-          "date": "2026-12-11",
-          "score": 28.1
-        },
         {
           "date": "2026-12-14",
           "score": 39.5
@@ -310,6 +238,10 @@
         {
           "date": "2026-12-17",
           "score": 65.3
+        },
+        {
+          "date": "2026-12-18",
+          "score": 64.5
         }
       ],
       "ranking": {
@@ -319,31 +251,99 @@
       }
     },
     {
-      "name": "資訊服務",
-      "score": 62.96,
-      "scoreChange": 3.35,
-      "change": 4.62,
-      "asOf": "2026-12-17",
+      "name": "航太軍工",
+      "score": 64.31,
+      "scoreChange": 7.57,
+      "change": 1.64,
+      "asOf": "2026-12-18",
       "history": [
         {
-          "date": "2026-12-11",
-          "score": 39.06
-        },
-        {
           "date": "2026-12-14",
-          "score": 58.5
+          "score": 52.09
         },
         {
           "date": "2026-12-15",
-          "score": 50.13
+          "score": 52.67
         },
         {
           "date": "2026-12-16",
-          "score": 59.61
+          "score": 52.09
         },
         {
           "date": "2026-12-17",
-          "score": 62.96
+          "score": 56.74
+        },
+        {
+          "date": "2026-12-18",
+          "score": 64.31
+        }
+      ],
+      "ranking": {
+        "status": "unavailable",
+        "previousRank": null,
+        "change": null
+      }
+    },
+    {
+      "name": "連接器",
+      "score": 62.3,
+      "scoreChange": -3.0,
+      "change": 1.59,
+      "asOf": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "score": 41.9
+        },
+        {
+          "date": "2026-12-15",
+          "score": 35.3
+        },
+        {
+          "date": "2026-12-16",
+          "score": 46.4
+        },
+        {
+          "date": "2026-12-17",
+          "score": 65.3
+        },
+        {
+          "date": "2026-12-18",
+          "score": 62.3
+        }
+      ],
+      "ranking": {
+        "status": "unavailable",
+        "previousRank": null,
+        "change": null
+      }
+    },
+    {
+      "name": "汽車零組件",
+      "score": 62.1,
+      "scoreChange": -0.2,
+      "change": 3.47,
+      "asOf": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "score": 34.7
+        },
+        {
+          "date": "2026-12-15",
+          "score": 43.1
+        },
+        {
+          "date": "2026-12-16",
+          "score": 56.3
+        },
+        {
+          "date": "2026-12-17",
+          "score": 62.3
+        },
+        {
+          "date": "2026-12-18",
+          "score": 62.1
         }
       ],
       "ranking": {
@@ -355,16 +355,28 @@
   ],
   "history": [
     {
-      "date": "2026-12-18",
-      "score": 65.03
+      "date": "2026-12-19",
+      "score": 61.75
     }
   ],
   "highlights": [
     {
       "kind": "score-rise",
-      "title": "前十名中，軟體服務｜系統整合服務分數上升最多",
-      "detail": "本次 71.15 分，較 12/16 增加 21.21 分。",
-      "asOf": "2026-12-17"
+      "title": "前十名中，航太軍工分數上升最多",
+      "detail": "本次 64.31 分，較 12/17 增加 7.57 分。",
+      "asOf": "2026-12-18"
+    },
+    {
+      "kind": "price-score",
+      "title": "價格與分數不同步｜連接器",
+      "detail": "產業平均日漲跌 +1.59%，資金分數較 12/17 -3 分。",
+      "asOf": "2026-12-18"
+    },
+    {
+      "kind": "score-fall",
+      "title": "前十名中，網通分數下降最多",
+      "detail": "本次 68.1 分，較 12/17 減少 8.4 分。",
+      "asOf": "2026-12-18"
     }
   ],
   "globalMarkets": [
@@ -373,9 +385,9 @@
       "name": "WTI 原油期貨",
       "group": "焦點指標",
       "unit": "美元／桶",
-      "price": 80.39,
-      "changePct": 2.62,
-      "asOf": "2026-12-17",
+      "price": 81.11,
+      "changePct": -0.49,
+      "asOf": "2026-12-18",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/CL%3DF/"
@@ -385,9 +397,9 @@
       "name": "黃金期貨",
       "group": "焦點指標",
       "unit": "美元／金衡盎司",
-      "price": 3718.7,
-      "changePct": 2.2,
-      "asOf": "2026-12-17",
+      "price": 3673.5,
+      "changePct": -1.64,
+      "asOf": "2026-12-18",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/GC%3DF/"
@@ -397,9 +409,9 @@
       "name": "VIX 恐慌指數",
       "group": "焦點指標",
       "unit": "點",
-      "price": 20.38,
-      "changePct": -14.26,
-      "asOf": "2026-12-17",
+      "price": 18.03,
+      "changePct": -11.53,
+      "asOf": "2026-12-18",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EVIX/"
@@ -409,9 +421,9 @@
       "name": "美國 S&P 500",
       "group": "各國股市",
       "unit": "點",
-      "price": 7196.6,
-      "changePct": 3.19,
-      "asOf": "2026-12-17",
+      "price": 7297.2,
+      "changePct": 1.4,
+      "asOf": "2026-12-18",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EGSPC/"
@@ -421,9 +433,9 @@
       "name": "美國 Nasdaq",
       "group": "各國股市",
       "unit": "點",
-      "price": 24420.18,
-      "changePct": 4.14,
-      "asOf": "2026-12-17",
+      "price": 24786.71,
+      "changePct": 1.5,
+      "asOf": "2026-12-18",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EIXIC/"
@@ -433,9 +445,9 @@
       "name": "費城半導體",
       "group": "各國股市",
       "unit": "點",
-      "price": 10180.03,
-      "changePct": 8.65,
-      "asOf": "2026-12-17",
+      "price": 10181.48,
+      "changePct": 0.01,
+      "asOf": "2026-12-18",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5ESOX/"
@@ -445,9 +457,9 @@
       "name": "台灣加權",
       "group": "各國股市",
       "unit": "點",
-      "price": 39114.73,
-      "changePct": 6.1,
-      "asOf": "2026-12-18",
+      "price": 38267.23,
+      "changePct": 3.8,
+      "asOf": "2026-12-17",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5ETWII/"
@@ -457,9 +469,9 @@
       "name": "台灣櫃買",
       "group": "各國股市",
       "unit": "點",
-      "price": 303.62,
-      "changePct": 4.37,
-      "asOf": "2026-12-17",
+      "price": 300.16,
+      "changePct": -1.14,
+      "asOf": "2026-12-18",
       "status": "available",
       "source": "FinMind",
       "sourceUrl": "https://finmind.github.io/tutor/TaiwanMarket/Technical/"
@@ -469,9 +481,9 @@
       "name": "日本日經 225",
       "group": "各國股市",
       "unit": "點",
-      "price": 60691.21,
-      "changePct": 4.58,
-      "asOf": "2026-12-18",
+      "price": 59765.96,
+      "changePct": 2.99,
+      "asOf": "2026-12-17",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EN225/"
@@ -481,9 +493,9 @@
       "name": "韓國 KOSPI",
       "group": "各國股市",
       "unit": "點",
-      "price": 5213.9,
-      "changePct": 3.46,
-      "asOf": "2026-12-18",
+      "price": 5153.66,
+      "changePct": 2.26,
+      "asOf": "2026-12-17",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EKS11/"
@@ -493,9 +505,9 @@
       "name": "香港恒生",
       "group": "各國股市",
       "unit": "點",
-      "price": 21956.81,
-      "changePct": -0.77,
-      "asOf": "2026-12-16",
+      "price": 21872.67,
+      "changePct": -0.38,
+      "asOf": "2026-12-17",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EHSI/"
@@ -517,9 +529,9 @@
       "name": "中國上證",
       "group": "各國股市",
       "unit": "點",
-      "price": 3622.14,
-      "changePct": -0.15,
-      "asOf": "2026-12-16",
+      "price": 3616.04,
+      "changePct": -0.17,
+      "asOf": "2026-12-17",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/000001.SS/"
@@ -529,9 +541,9 @@
       "name": "美元指數 DXY",
       "group": "匯率",
       "unit": "點",
-      "price": 105.95,
-      "changePct": -0.63,
-      "asOf": "2026-12-17",
+      "price": 106.3,
+      "changePct": 0.24,
+      "asOf": "2026-12-18",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/DX-Y.NYB/"
@@ -541,8 +553,8 @@
       "name": "美元兌台幣",
       "group": "匯率",
       "unit": "台幣／美元",
-      "price": 33.06,
-      "changePct": -0.04,
+      "price": 33.08,
+      "changePct": 0.04,
       "asOf": "2026-12-18",
       "status": "available",
       "source": "Yahoo Finance",
