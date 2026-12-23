@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T02:12:06.390407+00:00",
+  "generatedAt": "2026-12-23T18:00:54.345733+00:00",
   "components": {
     "radar": {
       "status": "success",
-      "attemptedAt": "2026-12-23T02:12:06.390407+00:00",
-      "lastSuccessAt": "2026-12-23T02:12:06.390407+00:00",
-      "asOf": "2026-12-22",
+      "attemptedAt": "2026-12-23T18:00:54.345733+00:00",
+      "lastSuccessAt": "2026-12-23T18:00:54.345733+00:00",
+      "asOf": "2026-12-23",
       "errorCode": null,
       "message": null
     },
     "temperature": {
       "status": "success",
-      "attemptedAt": "2026-12-22T20:56:01.849856+00:00",
-      "lastSuccessAt": "2026-12-22T20:56:01.849856+00:00",
-      "asOf": "2026-12-22",
+      "attemptedAt": "2026-12-23T18:00:54.345733+00:00",
+      "lastSuccessAt": "2026-12-23T18:00:54.345733+00:00",
+      "asOf": "2026-12-23",
       "errorCode": null,
       "message": null
     }
