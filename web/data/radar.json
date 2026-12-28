@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "score": 61.84,
+  "score": 58.99,
   "coverageLimited": true,
-  "state": "偏多",
+  "state": "中性",
   "signal": {
-    "tone": "positive",
-    "label": "資金偏多"
+    "tone": "neutral",
+    "label": "多空中性"
   },
   "asOf": "2026-12-24",
-  "snapshotDate": "2026-12-27",
-  "generatedAt": "2026-12-27T01:25:52.231042+00:00",
-  "scoreChange": 0.26,
+  "snapshotDate": "2026-12-28",
+  "generatedAt": "2026-12-28T02:04:28.627409+00:00",
+  "scoreChange": -2.85,
   "industry": [
     {
       "name": "網通",
@@ -365,6 +365,10 @@
     {
       "date": "2026-12-27",
       "score": 61.84
+    },
+    {
+      "date": "2026-12-28",
+      "score": 58.99
     }
   ],
   "highlights": [
@@ -393,9 +397,9 @@
       "name": "WTI 原油期貨",
       "group": "焦點指標",
       "unit": "美元／桶",
-      "price": 80.93,
-      "changePct": -0.44,
-      "asOf": "2026-12-24",
+      "price": 80.71,
+      "changePct": -0.27,
+      "asOf": "2026-12-27",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/CL%3DF/"
@@ -405,9 +409,9 @@
       "name": "黃金期貨",
       "group": "焦點指標",
       "unit": "美元／金衡盎司",
-      "price": 3646.7,
-      "changePct": 0.78,
-      "asOf": "2026-12-24",
+      "price": 3623.1,
+      "changePct": -0.65,
+      "asOf": "2026-12-27",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/GC%3DF/"
@@ -465,9 +469,9 @@
       "name": "台灣加權",
       "group": "各國股市",
       "unit": "點",
-      "price": 38040.02,
-      "changePct": 2.06,
-      "asOf": "2026-12-24",
+      "price": 37488.01,
+      "changePct": -1.45,
+      "asOf": "2026-12-28",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5ETWII/"
@@ -489,9 +493,9 @@
       "name": "日本日經 225",
       "group": "各國股市",
       "unit": "點",
-      "price": 60245.04,
-      "changePct": -0.61,
-      "asOf": "2026-12-25",
+      "price": 59923.79,
+      "changePct": -0.53,
+      "asOf": "2026-12-28",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EN225/"
@@ -501,9 +505,9 @@
       "name": "韓國 KOSPI",
       "group": "各國股市",
       "unit": "點",
-      "price": 5246.43,
-      "changePct": 0.44,
-      "asOf": "2026-12-24",
+      "price": 5184.36,
+      "changePct": -1.18,
+      "asOf": "2026-12-28",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EKS11/"
@@ -513,9 +517,9 @@
       "name": "香港恒生",
       "group": "各國股市",
       "unit": "點",
-      "price": 22697.41,
-      "changePct": 0.46,
-      "asOf": "2026-12-24",
+      "price": 22508.95,
+      "changePct": -0.83,
+      "asOf": "2026-12-28",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EHSI/"
@@ -537,9 +541,9 @@
       "name": "中國上證",
       "group": "各國股市",
       "unit": "點",
-      "price": 3557.74,
-      "changePct": -0.73,
-      "asOf": "2026-12-25",
+      "price": 3552.38,
+      "changePct": -0.15,
+      "asOf": "2026-12-28",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/000001.SS/"
@@ -549,9 +553,9 @@
       "name": "美元指數 DXY",
       "group": "匯率",
       "unit": "點",
-      "price": 106.06,
-      "changePct": -0.29,
-      "asOf": "2026-12-24",
+      "price": 106.27,
+      "changePct": 0.2,
+      "asOf": "2026-12-27",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/DX-Y.NYB/"
@@ -561,9 +565,9 @@
       "name": "美元兌台幣",
       "group": "匯率",
       "unit": "台幣／美元",
-      "price": 32.98,
-      "changePct": -0.21,
-      "asOf": "2026-12-26",
+      "price": 33.04,
+      "changePct": -0.04,
+      "asOf": "2026-12-28",
       "status": "available",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/TWD%3DX/"
