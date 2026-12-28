@@ -1,23 +1,27 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-24",
-  "generatedAt": "2026-12-27T19:55:10.823721+00:00",
+  "asOf": "2026-12-28",
+  "generatedAt": "2026-12-28T18:04:43.170488+00:00",
   "latest": {
-    "date": "2026-12-24",
-    "temperature": 46,
+    "date": "2026-12-28",
+    "temperature": 56,
     "structure": {
-      "title": "人氣匯聚"
+      "title": "籌碼中性"
     }
   },
   "holdingReference": {
-    "asOf": "2026-12-24",
-    "percent": 20
+    "asOf": "2026-12-28",
+    "percent": 40
   },
   "signal": {
-    "tone": "caution",
-    "label": "波動留意"
+    "tone": "neutral",
+    "label": "溫度中性"
   },
   "history": [
+    {
+      "date": "2026-12-28",
+      "temperature": 56
+    },
     {
       "date": "2026-12-24",
       "temperature": 46
@@ -256,8 +260,14 @@
     }
   ],
   "chips": {
-    "asOf": "2026-12-24",
+    "asOf": "2026-12-28",
     "institutional": [
+      {
+        "date": "2026-12-28",
+        "foreign": 17,
+        "trust": 23,
+        "dealer": -6
+      },
       {
         "date": "2026-12-24",
         "foreign": 253,
@@ -281,18 +291,12 @@
         "foreign": 506,
         "trust": 42,
         "dealer": 98
-      },
-      {
-        "date": "2026-12-18",
-        "foreign": 208,
-        "trust": -11,
-        "dealer": 17
       }
     ],
     "foreignFutures": {
-      "asOf": "2026-12-24",
-      "net": -99484.0,
-      "change": -881.0
+      "asOf": "2026-12-28",
+      "net": -98632.0,
+      "change": 852.0
     }
   }
 }
