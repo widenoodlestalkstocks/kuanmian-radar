@@ -573,3 +573,67 @@ body{font-size:1rem}
 :root[data-text-size="large"] .industry-watch-button{justify-self:end;margin:0 16px 14px}
 :root[data-text-size="large"] .watched-item{grid-template-columns:minmax(0,1fr)}
 :root[data-text-size="large"] .watched-remove{justify-self:end}
+
+
+/* Daily report, independent of the market data panels. */
+.view-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#panel-news{max-width:850px;margin-inline:auto;overflow-wrap:anywhere}
+.news-mast,.news-chosen{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.news-mast h2,.news-chosen h3{margin:0}
+#news-stamp,.news-note,.news-byline,#news-body>p{color:var(--muted);margin:.45rem 0 .9rem}
+#panel-news button,.news-entry,#news-picker>summary{border:1px solid var(--control-line);background:var(--panel);border-radius:11px;min-height:48px;font-size:1rem;line-height:1.45;padding:.57rem .78rem;font-weight:700}
+#panel-news button[aria-pressed=true],#news-picker[open]>summary,.news-entry{color:var(--gold-text);background:var(--gold-soft);border-color:var(--gold)}
+.news-filters,.news-grid{display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.news-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#panel-news .news-grid button{text-align:left;font-weight:600}
+.news-grid b{display:block;color:var(--cyan);font-size:.93rem}
+#news-picker{margin:.65rem 0 .8rem}
+#news-picker summary{cursor:pointer;text-align:center}
+#news-body h3{font-size:1.27rem;margin:1.1rem 0 .45rem}
+#news-body .news-note{font-size:.94rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.news-story{margin:0 0 .9rem;padding:1.1rem 1.3rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.news-byline{font-size:.95rem;margin:0 0 .4rem;color:var(--gold-text)}
+.news-story summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:1.23rem;font-weight:750;line-height:1.5}
+.news-story summary::-webkit-details-marker{display:none}
+.news-expand{white-space:nowrap;font-size:.95rem;color:var(--cyan)}
+.news-expand:after{content:"看摘要 ＋"}
+.news-story details[open] .news-expand:after{content:"收起 －"}
+.news-story p{line-height:1.95;letter-spacing:.02em;margin:.8rem 0 .3rem}
+.news-story a{display:inline-block;min-height:48px;padding:.6rem 0}
+.news-tags,.news-match{display:flex;flex-wrap:wrap;gap:9px;margin-top:.72rem;align-items:center}
+#panel-news .news-match{width:100%;text-align:left;background:var(--panel-deep);border-color:var(--line);color:var(--text)}
+.news-match span:first-child{flex:1 1 12rem}
+.news-match>span:last-child{color:var(--cyan)}
+#panel-news .news-tag{display:flex;align-items:center;text-align:left;gap:9px;background:var(--panel-deep);font-size:.95rem}
+.news-tag b{white-space:nowrap}
+#news-body [data-side=positive]{color:#ff8787}
+#news-body [data-side=negative]{color:#64deb0}
+[data-theme=light] #news-body [data-side=positive]{color:#af1421}
+[data-theme=light] #news-body [data-side=negative]{color:#006b3c}
+.news-entry{width:100%;margin-top:.55rem}
+.news-chosen h3{flex:1 1 10rem}
+.industry-item{scroll-margin-top:6px}
+@media(max-width:760px){
+  .news-grid,.news-filters,.view-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .view-tabs{gap:6px}
+  .view-nav{padding:7px 0}
+  .view-tab{min-height:48px;padding:6px 4px}
+  .industry-item{scroll-margin-top:30px}
+  .news-story{padding:.9rem}
+  .news-story summary{display:block;font-size:1.16rem}
+  .news-expand{display:block;margin-top:.35rem}
+  #panel-news .news-filters button,#panel-news .news-grid button{padding:.55rem .4rem}
+  .news-match span:first-child{flex-basis:100%}
+}
+@media(max-width:370px){.news-grid{grid-template-columns:1fr}}
+@media(max-height:550px){.view-nav{position:static}.industry-item{scroll-margin-top:12px}}
+
+
+#view-start{scroll-margin-top:-100px}
+#panel-news{padding-top:16px}
+#news-body h3 small{font-size:.9rem;font-weight:500;display:inline-block;color:var(--muted);margin-left:.4rem}
+#news-body .news-note{margin:.6rem 0;padding-bottom:.5rem}
+#news-stamp{margin:.35rem 0 .65rem;font-size:.94rem}
+#news-picker{margin:.55rem 0}
+#panel-news .news-mast button{padding:.4rem .65rem}
+@media(max-width:400px){#panel-news .news-mast h2{font-size:1.28rem}}

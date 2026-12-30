@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta id="theme-color" name="theme-color" content="#080A0B">
-    <meta name="kuanmian-ui-version" content="20261208-28">
+    <meta name="kuanmian-ui-version" content="20261230-29">
     <meta name="description" content="寬麵說股：一起看懂大盤籌碼溫度、產業資金與歷史變化。">
     <title>寬麵說股｜大盤與資金雷達</title>
     <script>
@@ -19,8 +19,8 @@
         document.getElementById("theme-color").setAttribute("content", theme === "light" ? "#F5F1E9" : "#080A0B");
       })();
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261208-28">
-    <script src="./app.js?v=20261208-28" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261230-29">
+    <script src="./app.js?v=20261230-29" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要內容</a>
@@ -39,11 +39,13 @@
           <p>網站有新版，更新後繼續看。</p>
           <div><button id="version-update-button" type="button">點此更新</button><button id="version-dismiss-button" type="button" aria-label="暫時關閉新版提醒">稍後</button></div>
         </section>
+        <div id="view-start" aria-hidden="true"></div>
         <nav id="view-navigation" class="view-nav" aria-label="選擇觀察內容">
           <div class="view-tabs" role="tablist" aria-label="市場觀察分頁">
             <button id="tab-market" class="view-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-market" tabindex="0" data-view="market"><span class="nav-number" aria-hidden="true">01</span>看大盤</button>
             <button id="tab-industry" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-industry" tabindex="-1" data-view="industry"><span class="nav-number" aria-hidden="true">02</span>看產業</button>
-            <button id="tab-history" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-history" tabindex="-1" data-view="history"><span class="nav-number" aria-hidden="true">03</span>看歷史</button>
+            <button id="tab-news" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-news" tabindex="-1" data-view="news"><span class="nav-number" aria-hidden="true">03</span>全球日報</button>
+            <button id="tab-history" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-history" tabindex="-1" data-view="history"><span class="nav-number" aria-hidden="true">04</span>看歷史</button>
           </div>
         </nav>
         <p id="load-status" class="load-status" role="status" aria-live="polite">正在讀取最新資料…</p>
@@ -170,6 +172,11 @@
           <div id="industry-list" class="industry-list"><p class="empty-state">正在讀取產業資料…</p></div>
         </section>
 
+        <section id="panel-news" class="view-panel" role="tabpanel" aria-labelledby="tab-news" tabindex="0" hidden>
+          <div class="news-mast"><h2>全球產業日報</h2><button id="news-refresh" type="button">更新日報</button></div>
+          <p id="news-stamp" role="status" aria-live="polite"></p>
+          <div id="news-body"></div>
+        </section>
         <section id="panel-history" class="view-panel" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden>
           <div class="section-heading"><div><p class="eyebrow">回頭看變化</p><h2>兩套紀錄，分開看</h2></div></div>
           <p class="section-description">市場資料日是行情所屬日期；整理日是網站保存結果的日期，兩者分開標示。</p>
@@ -195,7 +202,7 @@
           <p class="visitor-source">2026/11/15 起算 · 統計服務 <a href="https://hitscounter.dev/" target="_blank" rel="noopener noreferrer">HitsCounter ↗</a></p>
         </section>
         <details class="release-notes">
-          <summary>網站更新紀錄 <span>2026/11/16</span></summary>
+          <summary>網站更新紀錄 <span>2026/12/30</span></summary>
           <div class="release-content">
             <p class="release-caption">功能維護與市場資料日期分開記錄。</p>
             <article><time datetime="2026-11-16">11/16</time><p>新增寬麵每日三件事、法人近期合計與收合摘要；產業可按「關注」記在同一瀏覽器，掉出本期前10時會明確標示。</p></article>

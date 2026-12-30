@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const APP_VERSION = "20261208-28";
+  const APP_VERSION = "20261230-29";
   const state = { radar: null, temperature: null, updateStatus: null, errors: {}, busy: false, view: "market", industryMode: "ranking", radarSelection: null, expandedIndustries: new Set(), globalFilter: "focus", watchedIndustries: [], watchedMessage: "" };
   const byId = (id) => document.getElementById(id);
   let radarPlot = null, radarPlotObserver = null, radarLayoutFrame = null;
@@ -158,7 +158,7 @@
   function validateHandoff(value, now = Date.now()) {
     if (!isObject(value) || value.schema !== 1 || typeof value.createdAt !== "number" || !Number.isFinite(value.createdAt) || value.createdAt > now || now - value.createdAt > 600000 || !isObject(value.reading)) return null;
     const row = value.reading;
-    if (!["market", "industry", "history"].includes(row.view) || !["ranking", "change", "radar"].includes(row.industryMode) || !["focus", "us", "asia", "fx", "all"].includes(row.globalFilter) || !Array.isArray(row.expandedIndustries) || row.expandedIndustries.length > 10 || row.expandedIndustries.some((name) => !validPublicName(name)) || (row.radarSelection !== null && (!Array.isArray(row.radarSelection) || row.radarSelection.length > 5 || row.radarSelection.some((name) => !validPublicName(name)))) || typeof row.scrollY !== "number" || !Number.isFinite(row.scrollY) || row.scrollY < 0 || row.scrollY > 1000000 || !isObject(row.disclosures) || !isObject(row.nativeDetails)) return null;
+    if (!["market", "industry", "news", "history"].includes(row.view) || !["ranking", "change", "radar"].includes(row.industryMode) || !["focus", "us", "asia", "fx", "all"].includes(row.globalFilter) || !Array.isArray(row.expandedIndustries) || row.expandedIndustries.length > 10 || row.expandedIndustries.some((name) => !validPublicName(name)) || (row.radarSelection !== null && (!Array.isArray(row.radarSelection) || row.radarSelection.length > 5 || row.radarSelection.some((name) => !validPublicName(name)))) || typeof row.scrollY !== "number" || !Number.isFinite(row.scrollY) || row.scrollY < 0 || row.scrollY > 1000000 || !isObject(row.disclosures) || !isObject(row.nativeDetails)) return null;
     if (Object.keys(row.disclosures).some((id) => !fixedDisclosures.includes(id)) || Object.keys(row.nativeDetails).some((id) => !nativeDetailIds.includes(id)) || [...Object.values(row.disclosures), ...Object.values(row.nativeDetails)].some((open) => typeof open !== "boolean")) return null;
     return { view: row.view, industryMode: row.industryMode, globalFilter: row.globalFilter, expandedIndustries: [...new Set(row.expandedIndustries)], radarSelection: row.radarSelection === null ? null : [...new Set(row.radarSelection)], scrollY: Math.round(row.scrollY), disclosures: Object.fromEntries(fixedDisclosures.map((id) => [id, row.disclosures[id] === true])), nativeDetails: Object.fromEntries(nativeDetailIds.map((id) => [id, row.nativeDetails[id] === true])) };
   }
@@ -673,7 +673,7 @@
       const expanded = state.expandedIndustries.has(row.name);
       const watched = state.watchedIndustries.includes(row.name);
       const watchButton = validPublicName(row.name) ? `<button class="industry-watch-button" type="button" data-watch-toggle="${row.publicRank - 1}" data-watch-name="${esc(row.name)}" aria-pressed="${watched}" aria-label="${watched ? "取消關注" : "關注"}${esc(row.name)}">${watched ? "已關注" : "關注"}</button>` : "";
-      return `<article class="industry-item"><div class="industry-item-heading"><button class="industry-toggle" type="button" aria-expanded="${expanded}" aria-controls="${id}" data-disclosure="${id}" data-industry-name="${esc(row.name)}"><span class="industry-rank">${row.publicRank}</span><span class="industry-heading"><span class="industry-name">${esc(briefText(row.name, "未命名產業"))}</span>${industryRankingMarkup(row)}</span><span class="industry-metrics"><span class="industry-score" aria-label="${esc(`資金分數 ${fmt(row.score)} 分`)}">${esc(fmt(row.score))}<span class="industry-score-unit" aria-hidden="true">分</span></span>${industryDeltaMarkup(row)}</span><span class="disclosure-symbol" aria-hidden="true">${expanded ? "−" : "＋"}</span></button>${watchButton}</div><div class="industry-detail" id="${id}"${expanded ? "" : " hidden"}>${industryTrendMarkup(row)}<dl class="detail-grid"><div><dt>產業資金分數</dt><dd>${esc(fmt(row.score))}${number(row.score) === null ? "" : " 分"}</dd></div><div><dt>資金分數較前次</dt><dd>${esc(signed(row.scoreChange, " 分"))}</dd></div><div><dt>產業平均日漲跌</dt><dd>${esc(signed(row.change, "%"))}</dd></div></dl><p class="detail-source">產業資料日：${esc(dateLabel(row.asOf ?? state.radar?.asOf))}</p></div></article>`;
+      return `<article class="industry-item"><div class="industry-item-heading"><button class="industry-toggle" type="button" aria-expanded="${expanded}" aria-controls="${id}" data-disclosure="${id}" data-industry-name="${esc(row.name)}"><span class="industry-rank">${row.publicRank}</span><span class="industry-heading"><span class="industry-name">${esc(briefText(row.name, "未命名產業"))}</span>${industryRankingMarkup(row)}</span><span class="industry-metrics"><span class="industry-score" aria-label="${esc(`資金分數 ${fmt(row.score)} 分`)}">${esc(fmt(row.score))}<span class="industry-score-unit" aria-hidden="true">分</span></span>${industryDeltaMarkup(row)}</span><span class="disclosure-symbol" aria-hidden="true">${expanded ? "−" : "＋"}</span></button>${watchButton}</div><div class="industry-detail" id="${id}"${expanded ? "" : " hidden"}>${industryTrendMarkup(row)}<dl class="detail-grid"><div><dt>產業資金分數</dt><dd>${esc(fmt(row.score))}${number(row.score) === null ? "" : " 分"}</dd></div><div><dt>資金分數較前次</dt><dd>${esc(signed(row.scoreChange, " 分"))}</dd></div><div><dt>產業平均日漲跌</dt><dd>${esc(signed(row.change, "%"))}</dd></div></dl><p class="detail-source">產業資料日：${esc(dateLabel(row.asOf ?? state.radar?.asOf))}</p><button type="button" class="news-entry" data-news-for="${row.publicRank}">看相關全球日報</button></div></article>`;
     }).join("") : `<p class="empty-state">資料暫時無法提供，請稍後再查看。</p>`;
     renderIndustryRadar(rows);
   }
@@ -851,6 +851,7 @@
   function refreshOnReturn() {
     if (document.visibilityState === "hidden") return;
     const now = Date.now();
+    if (state.view==="news" && Date.now()-news.attempted>=resumeCooldown) void refreshNews();
     if (dataAttemptedAt === null || now < dataAttemptedAt || now - dataAttemptedAt >= resumeCooldown) {
       if (state.busy) resumePending = true;
       else void load();
@@ -858,9 +859,196 @@
     void checkSiteVersion();
   }
 
+  // Only compare the current public ten. Supply-chain links are labeled separately.
+  const newsGroups = new Map(Object.entries({
+    semiconductor:"半導體",memory:"記憶體","ai-infrastructure":"AI 基礎建設",components:"電子零組件",
+    "industrial-automation":"工業自動化","industry-energy":"電力與能源",mobility:"交通與車用",transport:"航運與物流",materials:"原物料"
+  }));
+  const newsLinks = [
+    [/晶圓代工|晶圓製造/, "advanced-process"], [/封裝測試|先進封裝/, "advanced-packaging probe-testing"],
+    [/半導體設備|半導體｜生產製程/, "semiconductor-equipment"], [/半導體材料|半導體耗材|半導體｜光罩/, "semiconductor-materials"],
+    [/IC設計|ASIC/, "ic-design"], [/矽晶圓$/, "silicon-wafer"], [/化合物半導體/, "compound-semi"],
+    [/光通訊|矽光子/, "silicon-photonics optical-transceiver"], [/^記憶體$/, "hbm dram nand nor-flash memory-module"],
+    [/記憶體模組/, "memory-module"], [/記憶體控制/, "ssd-controller"],
+    [/伺服器/, "ai-server","data-center"], [/散熱/, "liquid-cooling air-cooling","data-center"],
+    [/^電源$|電源供應器/, "power","data-center"], [/雲端運算|資料中心/, "data-center"],
+    [/網通|網路設備/, "network-switch","data-center"], [/^PCB$|硬板、軟板/, "pcb"], [/銅箔基板|^CCL$/, "ccl"],
+    [/連接器|連接線/, "connector"], [/電容器/, "mlcc"], [/電源管理/, "power-management"],
+    [/載板/, "abf-substrate"], [/石英元件/, "quartz-component"], [/機器人|^自動化(設備)?$/, "robotics","machine-vision"],
+    [/^工具機$/, "machine-tool"], [/工業電腦/, "industrial-computer","machine-vision robotics"],
+    [/光學元件|光學鏡頭/, "", "machine-vision adas-sensors"], [/｜傳動元件$/, "motion-control","robotics"],
+    [/重電/, "heavy-electrical","data-center energy-storage"], [/太陽能/, "solar"], [/風電/, "wind"], [/儲能/, "energy-storage"],
+    [/電池芯/, "battery","energy-storage"], [/電動車/, "ev-drivetrain ev-charging"], [/車用電子/, "adas-sensors"],
+    [/貨櫃/, "container-shipping","warehouse-logistics"], [/散裝航運/, "bulk-shipping"], [/^航運$/, "container-shipping bulk-shipping"],
+    [/^航空$/, "air-cargo","commercial-aircraft"], [/物流|貨運承攬/, "warehouse-logistics"], [/石化中間原料|^石化$/, "petrochemical"],
+    [/鋼鐵|特殊鋼/, "steel"], [/玻纖|玻璃纖維/, "glass-fiber"], [/水泥/, "cement"], [/造紙/, "pulp-paper"]
+  ];
+  function newsRelation(name,id) {
+    let link = "";
+    for (const [pattern,direct,near] of newsLinks) {
+      if (!pattern.test(name)) continue;
+      if (direct.split(" ").includes(id)) return "相關產業";
+      if (near?.split(" ").includes(id)) link = "供應鏈延伸";
+    }
+    return link;
+  }
+  const news = {edition:null, loading:false, failed:false, attempted:0, mode:"focus", sector:"", from:"", favorites:new Set(), open:new Set()};
+  const newsKey = "km-news-last-v1", favoriteKey = "km-news-picks-v1";
+  const newsUrl = "https://kuanmian-news-feed.sharphawk.chatgpt.site/v1/daily.json";
+  const validNewsId = id => typeof id==="string" && /^[a-z][a-z0-9-]{0,48}$/.test(id);
+  function validateNews(data) {
+    if (!data || data.version!==1 || !dateKey(data.date) || typeof data.partial!=="boolean" ||
+        typeof data.generatedAt!=="string" || !Number.isFinite(Date.parse(data.generatedAt)) ||
+        Date.parse(data.generatedAt)>Date.now()+600000 || new Date(Date.parse(data.generatedAt)+28800000).toISOString().slice(0,10)!==data.date ||
+        !Array.isArray(data.catalog) || data.catalog.length!==60 || !Array.isArray(data.items) || !data.items.length || data.items.length>360) return false;
+    const ids = new Set(data.catalog.map(x=>x?.id));
+    if (ids.size!==60 || !data.catalog.every(x=>validNewsId(x?.id)&&validPublicName(x.label)&&newsGroups.has(x.group))) return false;
+    return data.items.every(row=>{
+      if(!row || ![row.title,row.summary,row.country,row.publisher,row.url].every(s=>typeof s==="string"&&s.length&&s.length<=2048) ||
+         !dateKey(row.publishedAt)||dateKey(row.publishedAt)!==row.publishedAt||row.publishedAt>data.date||
+         Date.parse(data.date)-Date.parse(row.publishedAt)>6*86400000||!Array.isArray(row.topics)||!row.topics.length||row.topics.length>60) return false;
+      try {
+        const u = new URL(row.url);
+        return u.protocol==="https:"&&!u.username&&!u.password&&row.topics.every(t=>ids.has(t?.id)&&["positive","negative"].includes(t.side));
+      } catch {return false}
+    });
+  }
+  // This code runs only after the user opens the news panel. No news awaits in load().
+  async function refreshNews(force=false) {
+    if (state.view!=="news") return;
+    if (news.loading) return paintNews();
+    const now=Date.now();
+    if (!news.attempted) {
+      try {
+        const picks=JSON.parse(localStorage.getItem(favoriteKey));
+        if (Array.isArray(picks)) news.favorites=new Set(picks.filter(validNewsId).slice(0,60));
+      } catch {}
+      try {
+        const saved=JSON.parse(localStorage.getItem(newsKey));
+        if (validateNews(saved)) news.edition=saved;
+      } catch {}
+    }
+    if (!force && news.attempted && now>=news.attempted && now-news.attempted<300000) return paintNews();
+    news.attempted=now; news.loading=true; paintNews();
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),9000);
+    try {
+      const r=await fetch(newsUrl,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:controller.signal});
+      if (!r.ok) throw Error();
+      const value=await r.json();
+      if (!validateNews(value)||Date.parse(value.generatedAt)<Date.parse(news.edition?.generatedAt)) throw Error();
+      news.edition=value;news.failed=false;
+      try {localStorage.setItem(newsKey,JSON.stringify(value))} catch {}
+    } catch {news.failed=true}
+    finally {clearTimeout(timer);news.loading=false;paintNews()}
+  }
+  function newsRadarButton(row,relation) {
+    return `<button type="button" class="news-match" data-news-radar="${row.publicRank}"><span>${relation} · ${esc(row.name.split(/[（(]/)[0])}</span><b>${esc(fmt(row.score))} 分</b>${industryDeltaMarkup(row)}<span>看走勢</span></button>`;
+  }
+  function paintNews() {
+    if (state.view!=="news") return;
+    const data=news.edition, stamp=byId("news-stamp"), body=byId("news-body");
+    if (!body||!stamp) return;
+    byId("news-refresh").disabled=news.loading;
+    const stale = data && Date.now()-Date.parse(data.generatedAt)>15*3600000;
+    stamp.textContent=[news.loading?"正在讀取日報…":news.failed?(data?"連線未成功，顯示上次日報。":"日報暫時讀不到，請稍後重試。"):stale?"目前為較早版本。":"",
+      data?`${compiledLabel(data.generatedAt)} 台北時間 · ${data.items.length} 則`:"",data?.partial?"部分地區資料暫缺。":""].filter(Boolean).join(" ");
+    if (!data) {body.innerHTML="";return}
+    const {catalog,items}=data;
+    const rows=industryRows(), watched = id=>news.favorites.has(id)||state.watchedIndustries.some(name=>newsRelation(name,id)==="相關產業");
+    const topic=id=>catalog.find(t=>t.id===id);
+    const stories=(id,side)=>items.filter(x=>x.topics.some(t=>t.id===id&&(!side||t.side===side)));
+    const selected=topic(news.sector), related=news.from, sourceRow=rows.find(r=>r.name===related);
+    const filter=(id)=>selected?id===selected.id:related?!!newsRelation(related,id):news.mode==="watch"?watched(id):true;
+    const pick=(t,count)=>`<button type="button" data-news-pick="${t.id}">${esc(t.label)}${count===undefined?"":` <b>${count} 則</b>`}</button>`;
+    const nav=[["focus","全球焦點"],["positive","利多排行"],["negative","利空排行"],["watch","我的關注"]];
+    const visible=items.filter(row=>row.topics.some(t=>filter(t.id)));
+    const radarDate=dateLabel(state.radar?.asOf);
+    const tools=`<div class="news-filters">${nav.map(([key,label])=>`<button type="button" data-news-mode="${key}" aria-pressed="${!selected&&!related&&key===news.mode}">${label}</button>`).join("")}</div>
+      <details id="news-picker"${byId("news-picker")?.open?" open":""}><summary>選產業 · 全部 60 類</summary>
+        ${[...newsGroups].map(([id,title])=>`<h3>${title}</h3><div class="news-grid">${catalog.filter(t=>t.group===id).map(t=>pick(t,stories(t.id).length)).join("")}</div>`).join("")}
+      </details>`;
+    let result="";
+    if (news.mode==="positive"||news.mode==="negative") {
+      const ranked=catalog.map(t=>[t,stories(t.id,news.mode).length]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]);
+      result=`<h3>近七日${news.mode==="positive"?"利多":"利空"}則數</h3><p>點產業看原文與另一面消息。則數相同時依產業分類排列。</p><div class="news-grid">${ranked.map(([t,n])=>pick(t,n)).join("")||"這段期間沒有符合的消息。"}</div>`;
+    } else {
+      if (selected) {
+        const fav=news.favorites.has(selected.id);
+        result+=`<div class="news-chosen"><h3>${esc(selected.label)}</h3><button type="button" data-news-star="${selected.id}" aria-pressed="${fav}">${fav?"已收藏":"收藏產業"}</button></div>`;
+        const matches=rows.filter(r=>newsRelation(r.name,selected.id));
+        result+=matches.map(r=>newsRadarButton(r,newsRelation(r.name,selected.id))).join("")||
+          `<p>${rows.length?"本期資金前 10 名沒有可對照的產業。":"資金資料暫缺，仍可閱讀日報。"}</p>`;
+      } else if (related) {
+        result+=`<h3>${esc(related)} · 相關消息</h3>${sourceRow?newsRadarButton(sourceRow,"返回資金榜"):""}`;
+      } else if (news.mode==="watch") {
+        result+=`<h3>我的關注</h3><p>包含本機收藏與資金榜關注的對應產業。</p><div class="news-grid">${catalog.filter(t=>watched(t.id)).map(t=>pick(t,stories(t.id).length)).join("")}</div>`;
+      } else {
+        const fresh=items.filter(x=>x.publishedAt===data.date).length;
+        result+=`<h3>近七日焦點 <small>${fresh ? shortDate(data.date)+" 新增 "+fresh+" 則" : "最新原文 "+shortDate(items[0].publishedAt)}</small></h3>`;
+      }
+      const card=row=>{
+        const i=items.indexOf(row), tags=row.topics.filter(t=>filter(t.id));
+        const buttons=tags.map(t=>`<button class="news-tag" type="button" data-news-pick="${t.id}"><b data-side="${t.side}">${t.side==="positive"?"利多":"利空"}</b>${esc(topic(t.id).label)}</button>`).join("");
+        const links=selected||related?[]:rows.filter(r=>tags.some(t=>newsRelation(r.name,t.id)));
+        return `<article class="news-story">
+          <div class="news-byline"><time datetime="${row.publishedAt}">${shortDate(row.publishedAt)}</time> · ${esc(row.country)} · ${esc(row.publisher)}</div>
+          <details data-news-story="${i}"${news.open.has(row.url)?" open":""}><summary>${esc(row.title)}<span class="news-expand"></span></summary>
+          <p>${esc(row.summary)}</p><a href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">閱讀原文 · ${esc(row.publisher)}</a></details>
+          <div class="news-tags">${buttons}</div>
+          ${links.map(r=>newsRadarButton(r,tags.some(t=>newsRelation(r.name,t.id)==="相關產業")?"相關產業":"供應鏈延伸")).join("")}
+        </article>`;
+      };
+      if (selected) {
+        for(const [side,label] of [["positive","利多"],["negative","利空"]]){
+          const top=stories(selected.id,side).slice(0,3);
+          result+=`<h3 class="news-side" data-side="${side}">${label} · ${top.length} 則</h3>${top.map(card).join("")||"<p>近七日暫無符合的消息。</p>"}`;
+        }
+      } else result+=visible.map(card).join("")||`<p class="news-empty">${news.mode==="watch"?"可從「選產業」收藏想追蹤的產業。":"近七日沒有可直接對照的新聞。點「全球焦點」看其他消息。"}</p>`;
+    }
+    body.innerHTML=tools+`<p class="news-note">對照資金榜 · ${radarDate} 前 10 名${state.errors.radar||state.updateStatus?.components?.radar?.status==="failed"?" 資金未更新，請留意日期。":""}</p>`+result;
+  }
+  function chooseNews(mode,sector="",from=""){
+    Object.assign(news,{mode,sector,from});
+    news.open.clear();
+    const picker=byId("news-picker");
+    if(picker)picker.open=false;
+    activateView("news",true);
+  }
+  byId("news-refresh")?.addEventListener("click",()=>void refreshNews(true));
+  byId("news-body")?.addEventListener("toggle",e=>{
+    const index=e.target.dataset?.newsStory, row=news.edition?.items[index];
+    if(row)news.open[e.target.open?"add":"delete"](row.url);
+  },true);
+  byId("news-body")?.addEventListener("click",e=>{
+    const action=e.target.closest("button")?.dataset;
+    if(!action)return;
+    if(action.newsMode) chooseNews(action.newsMode);
+    else if(action.newsPick) chooseNews("sector",action.newsPick);
+    else if(action.newsStar){
+      const id=action.newsStar;
+      news.favorites[news.favorites.has(id)?"delete":"add"](id);
+      try{localStorage.setItem(favoriteKey,JSON.stringify([...news.favorites]))}catch{}
+      paintNews();
+      byId("news-body").querySelector("[data-news-star]")?.focus({preventScroll:true});
+    } else if(action.newsRadar){
+      const row=industryRows()[Number(action.newsRadar)-1]; if(!row)return;
+      state.industryMode="ranking";state.expandedIndustries.add(row.name);renderIndustry();activateView("industry",false,false);
+      const target=byId("industry-detail-"+(row.publicRank-1))?.closest("article");
+      target?.querySelector(".industry-toggle")?.focus({preventScroll:true});
+      target?.scrollIntoView({block:"start",behavior:"instant"});
+    }
+  });
+  byId("industry-list")?.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-news-for]");
+    const row=btn&&industryRows()[Number(btn.dataset.newsFor)-1];
+    if(row)chooseNews("related","",row.name);
+  });
+
+
   function activateView(view, focus = false, scroll = true) {
-    if (!["market", "industry", "history"].includes(view)) return;
+    if (!["market", "industry", "news", "history"].includes(view)) return;
     state.view = view;
+    byId("load-status").hidden = view==="news";
     document.querySelectorAll("[data-view]").forEach((button) => {
       const selected = button.dataset.view === view;
       button.setAttribute("aria-selected", String(selected));
@@ -868,12 +1056,13 @@
       byId(`panel-${button.dataset.view}`).hidden = !selected;
       if (selected && focus) button.focus();
     });
-    if (scroll) byId("view-navigation").scrollIntoView?.({ block: "start", behavior: "auto" });
+    if (scroll) byId("view-start").scrollIntoView?.({block:"start",behavior:"instant"});
     scheduleRadarClearance();
+    if (view==="news") void refreshNews();
   }
 
   document.querySelectorAll("[data-view]").forEach((button) => {
-    button.addEventListener("click", () => activateView(button.dataset.view));
+    button.addEventListener("click", () => { if(button.dataset.view==="news") chooseNews("focus");else activateView(button.dataset.view); });
     button.addEventListener("keydown", (event) => {
       const tabs = [...document.querySelectorAll("[data-view]")], index = tabs.indexOf(button);
       let target;
@@ -932,6 +1121,7 @@
   byId("brief-industry-button").addEventListener("click", () => { state.industryMode = "change"; renderIndustry(); activateView("industry", true); });
   byId("refresh-button").addEventListener("click", () => {
     if (state.busy) return;
+    if (state.view==="news") void refreshNews(true);
     const refreshed = load();
     void checkSiteVersion(true);
     return refreshed;
@@ -1049,6 +1239,7 @@
     document.addEventListener("visibilitychange", onVisible);
     onVisible();
   }
+  if(typeof location!=="undefined" && location.hash==="#news") activateView("news");
   initialHandoff = readHandoff();
   if (initialHandoff) {
     state.view = initialHandoff.view;
