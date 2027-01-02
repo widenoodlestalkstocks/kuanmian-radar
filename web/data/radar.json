@@ -8,9 +8,9 @@
     "label": "多空中性"
   },
   "asOf": "2026-12-31",
-  "snapshotDate": "2027-01-01",
-  "generatedAt": "2027-01-01T02:41:23.525312+00:00",
-  "scoreChange": null,
+  "snapshotDate": "2027-01-02",
+  "generatedAt": "2027-01-02T02:39:19.582724+00:00",
+  "scoreChange": 0.0,
   "industry": [
     {
       "name": "網通",
@@ -357,6 +357,10 @@
     {
       "date": "2027-01-01",
       "score": 59.96
+    },
+    {
+      "date": "2027-01-02",
+      "score": 59.96
     }
   ],
   "highlights": [
@@ -373,8 +377,8 @@
       "name": "WTI 原油期貨",
       "group": "焦點指標",
       "unit": "美元／桶",
-      "price": 80.64,
-      "changePct": 5.61,
+      "price": 80.87,
+      "changePct": 5.91,
       "asOf": "2026-12-31",
       "status": "available",
       "source": "Yahoo Finance",
@@ -385,8 +389,8 @@
       "name": "黃金期貨",
       "group": "焦點指標",
       "unit": "美元／金衡盎司",
-      "price": 3588.9,
-      "changePct": 1.56,
+      "price": 3596.7,
+      "changePct": 1.79,
       "asOf": "2026-12-31",
       "status": "available",
       "source": "Yahoo Finance",
@@ -529,8 +533,8 @@
       "name": "美元指數 DXY",
       "group": "匯率",
       "unit": "點",
-      "price": 107.45,
-      "changePct": 0.42,
+      "price": 107.44,
+      "changePct": 0.41,
       "asOf": "2026-12-31",
       "status": "available",
       "source": "Yahoo Finance",
